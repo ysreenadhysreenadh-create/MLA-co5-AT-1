@@ -1,0 +1,47 @@
+ import numpy as np
+
+grid = [
+    "S....",
+    ".##..",
+    "...#.",
+    ".#...",
+    "...G."
+]
+
+V = np.zeros((5, 5))
+actions = [(-1,0),(1,0),(0,-1),(0,1)]
+arrows = ["↑","↓","←","→"]
+
+# Value Iteration
+for _ in range(50):
+    new = V.copy()
+    for r in range(5):
+        for c in range(5):
+            if grid[r][c] in "#G": continue
+            vals = []
+            for dr,dc in actions:
+                nr,nc = r+dr,c+dc
+                if (0 <= nr < 5 and 0 <= nc < 5
+                    and grid[nr][nc] != "#"):
+                    reward = 100 if grid[nr][nc]=="G" else -1
+                    vals.append(reward + .9*V[nr,nc])
+                else:
+                    vals.append(-10)
+            new[r,c] = max(vals)
+    V = new
+# Optimal Policy
+print("sreenadh 192525166")
+print("Optimal Policy:")
+for r in range(5):
+    row = ""
+    for c in range(5):
+        if grid[r][c] in "#SG":
+            row += grid[r][c] + " "
+        else:
+            vals = []
+            for dr,dc in actions:
+                nr,nc = r+dr,c+dc
+                vals.append(V[nr,nc] if
+                    0<=nr<5 and 0<=nc<5 and grid[nr][nc]!="#" else -10)
+            row += arrows[np.argmax(vals)] + " "
+    print(row)
