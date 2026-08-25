@@ -1,0 +1,31 @@
+import numpy as np
+
+ads = 5
+N = 10000
+true_clicks = [0.05, 0.08, 0.12, 0.10, 0.07]
+
+count = np.zeros(ads)
+reward = np.zeros(ads)
+for t in range(N):
+    if t < ads:
+        ad = t
+    else:
+        ucb = reward/count + np.sqrt(2*np.log(t+1)/count)
+        ad = np.argmax(ucb)
+    click = np.random.rand() < true_clicks[ad]
+    reward[ad] += click
+    count[ad] += 1
+  
+print("sreenadh 192525166")
+
+print("Advertisement Results")
+
+for i in range(ads):
+    print("Ad", i+1,
+          "Views:", int(count[i]),
+          "CTR:", round(reward[i]/count[i], 3))
+
+print("\nBest Advertisement:",
+      np.argmax(reward/count) + 1)
+
+print("Total Clicks:", int(sum(reward)))
